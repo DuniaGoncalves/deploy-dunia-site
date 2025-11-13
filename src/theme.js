@@ -39,6 +39,34 @@ export const GlobalStyles = createGlobalStyle`
     -moz-osx-font-smoothing:grayscale;
   }
 
+  /* ensure global elements follow the current theme (override plain CSS files) */
+  #root, main, header, section{background:transparent;color:inherit}
+
+  /* Links */
+  a{ color: ${({ theme }) => theme.accent}; transition: color 200ms; }
+  a:hover{ color: ${({ theme }) => theme.secondary}; }
+
+  /* Buttons */
+  button{
+    background: ${({ theme }) => theme.card};
+    color: ${({ theme }) => theme.text};
+    border: 1px solid transparent;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+  }
+  button:hover{ filter:brightness(1.03) }
+
+  /* Inputs */
+  input, textarea{
+    background: transparent;
+    color: ${({ theme }) => theme.text};
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color var(--transition), background var(--transition);
+  }
+
+  /* utility classes from other CSS files */
+  .card{ background: ${({ theme }) => theme.card} !important; color: ${({ theme }) => theme.text} !important }
+  .read-the-docs{ color: ${({ theme }) => theme.soft} }
+
   h1,h2,h3{font-family:'Montserrat', 'Inter', sans-serif;margin:0}
 
   a{color:inherit;text-decoration:none}

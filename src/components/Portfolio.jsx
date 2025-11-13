@@ -1,31 +1,62 @@
 import styled from 'styled-components'
+import { Link } from 'react-router-dom'
 
 const Section = styled.section`padding:80px 20px;min-height:60vh;`
-const Grid = styled.div`display:grid;grid-template-columns:repeat(3,1fr);gap:20px;@media(max-width:900px){grid-template-columns:1fr}`
-const Card = styled.a`display:block;background:${({theme})=>theme.card};border-radius:10px;padding:12px;overflow:hidden;transition:transform 220ms,box-shadow 220ms;text-decoration:none;color:inherit;&&:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 50px rgba(0,0,0,0.45)}
+const PortfolioGrid = styled.div`display:flex;justify-content:center;flex-wrap:wrap;gap:2rem;padding:4rem 2rem;`
+const Card = styled(Link)`
+  display:block;
+  background: ${({ theme }) => theme.card};
+  color: ${({ theme }) => theme.text};
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  width: 300px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-decoration: none;
+  &:hover{ transform: translateY(-5px); box-shadow: 0 0 20px ${({theme})=>theme.secondary}; }
 `
-const Img = styled.div`background:linear-gradient(135deg,rgba(139,92,246,0.18),rgba(0,217,255,0.08));height:140px;border-radius:8px;margin-bottom:12px`
-const Title = styled.h4`margin:0;font-family:'Montserrat'`
-const Desc = styled.p`margin:6px 0 0;opacity:0.85;font-size:14px`
+
+const Title = styled.h4`margin:0 0 8px;font-family:'Montserrat'`
+const Desc = styled.p`margin:0;opacity:0.85;font-size:14px`
+const Thumb = styled.img`width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px;background:linear-gradient(135deg,rgba(139,92,246,0.18),rgba(0,217,255,0.08));`
+
+const AnimatedCard = styled.div`
+  opacity:0;transform:translateY(14px) scale(0.98);transition:all 520ms cubic-bezier(.2,.9,.2,1);
+  &.in-view{opacity:1;transform:translateY(0) scale(1)}
+`
 
 export default function Portfolio(){
-  const sample = [
-    {title:'Project One',desc:'Fast landing page',link:'#'},
-    {title:'Project Two',desc:'E-commerce experience',link:'#'},
-    {title:'Project Three',desc:'Design system',link:'#'},
+  // simple ref + intersection observer for entrance animations
+  const items = [
+    {to:'/coffee-shop',title:'Coffee Shop Demo',desc:'Cozy cafe landing with menu',img:'/images/coffee.svg'},
+    {to:'/jewelry-shop',title:'Jewelry Shop Demo',desc:'Elegant product gallery',img:'/images/jewelry.svg'},
+    {to:'/content-creator',title:'Content Creator Demo',desc:'Creator portfolio & services',img:'/images/creator.svg'},
   ]
+  const refs = []
+  function setRef(el){ if(el) refs.push(el) }
+  // attach observer on mount
+  if (typeof window !== 'undefined'){
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in-view') })
+    },{threshold:0.12})
+    setTimeout(()=>refs.forEach(r=>r && obs.observe(r)),50)
+  }
+
   return (
     <Section id="work" className="container">
       <h2 style={{marginBottom:18}}>Selected Work</h2>
-      <Grid>
-        {sample.map((s,i)=> (
-          <Card key={i} href={s.link}>
-            <Img />
-            <Title>{s.title}</Title>
-            <Desc>{s.desc}</Desc>
-          </Card>
+      <PortfolioGrid>
+        {items.map((it,i)=> (
+          <AnimatedCard key={i} ref={setRef}>
+            <Card to={it.to}>
+              <Thumb src={it.img} alt={it.title} />
+              <Title>{it.title}</Title>
+              <Desc>{it.desc}</Desc>
+            </Card>
+          </AnimatedCard>
         ))}
-      </Grid>
+      </PortfolioGrid>
     </Section>
   )
 }
