@@ -19,7 +19,7 @@ const Card = styled(Link)`
 
 const Title = styled.h4`margin:0 0 8px;font-family:'Montserrat'`
 const Desc = styled.p`margin:0;opacity:0.85;font-size:14px`
-const Thumb = styled.img`width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px;background:linear-gradient(135deg,rgba(139,92,246,0.18),rgba(0,217,255,0.08));`
+const Thumb = styled.img`width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:12px;background:linear-gradient(135deg, ${p=>p.theme.secondary}22, ${p=>p.theme.accent}12);`
 
 const AnimatedCard = styled.div`
   opacity:0;transform:translateY(14px) scale(0.98);transition:all 520ms cubic-bezier(.2,.9,.2,1);

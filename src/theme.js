@@ -25,6 +25,12 @@ export const GlobalStyles = createGlobalStyle`
 
   :root{
     --transition: 250ms cubic-bezier(.2,.9,.2,1);
+    --color-body: ${({ theme }) => theme.body};
+    --color-text: ${({ theme }) => theme.text};
+    --color-accent: ${({ theme }) => theme.accent};
+    --color-secondary: ${({ theme }) => theme.secondary};
+    --color-card: ${({ theme }) => theme.card};
+    --color-soft: ${({ theme }) => theme.soft};
   }
 
   *{box-sizing:border-box}

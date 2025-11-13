@@ -5,7 +5,7 @@ const Section = styled.section`padding:80px 20px 120px;min-height:40vh;`
 const Form = styled.form`max-width:640px;display:flex;flex-direction:column;gap:12px`
 const Input = styled.input`padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit`
 const Textarea = styled.textarea`padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;min-height:120px`
-const Btn = styled.button`padding:12px 16px;border-radius:10px;border:none;background:linear-gradient(90deg,rgba(139,92,246,0.9),rgba(0,217,255,0.9));color:#05060a;font-weight:700;cursor:pointer;transition:transform 160ms;&:hover{transform:translateY(-3px);filter:brightness(1.03)}`
+const Btn = styled.button`padding:12px 16px;border-radius:10px;border:none;background:linear-gradient(90deg,rgba(139,92,246,0.9),rgba(0,217,255,0.9));color:${({theme})=> theme.body};font-weight:700;cursor:pointer;transition:transform 160ms;&:hover{transform:translateY(-3px);filter:brightness(1.03)}`
 
 export default function Contact(){
   const [values,setValues] = useState({name:'',email:'',message:''})
