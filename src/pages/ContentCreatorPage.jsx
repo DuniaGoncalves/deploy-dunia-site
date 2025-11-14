@@ -1,7 +1,7 @@
-import CreatorHero from '../sampleSites/ContentCreator/CreatorHero'
-import Work from '../sampleSites/ContentCreator/Work'
-import About from '../sampleSites/ContentCreator/About'
-import Services from '../sampleSites/ContentCreator/Services'
+import CreatorHero from '../sites/ContentCreator/CreatorHero'
+import Work from '../sites/ContentCreator/Work'
+import About from '../sites/ContentCreator/About'
+import Services from '../sites/ContentCreator/Services'
 
 export default function ContentCreatorPage(){
   return (

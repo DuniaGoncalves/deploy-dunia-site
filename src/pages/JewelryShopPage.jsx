@@ -1,7 +1,7 @@
-import JewelryHero from '../sampleSites/JewelryShop/JewelryHero'
-import Products from '../sampleSites/JewelryShop/Products'
-import About from '../sampleSites/JewelryShop/About'
-import Testimonials from '../sampleSites/JewelryShop/Testimonials'
+import JewelryHero from '../sites/JewelryShop/JewelryHero'
+import Products from '../sites/JewelryShop/Products'
+import About from '../sites/JewelryShop/About'
+import Testimonials from '../sites/JewelryShop/Testimonials'
 
 export default function JewelryShopPage(){
   return (

@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { ThemeProvider, createGlobalStyle } from 'styled-components';
-import { sandEspresso, darkTheme } from '../sampleSites/CoffeeShop/theme';
+import { sandEspresso, darkTheme } from '../sites/CoffeeShop/theme';
 
-import Navbar from '../sampleSites/CoffeeShop/Navbar';
-import ThemeToggle from '../sampleSites/CoffeeShop/ThemeToggle';
-import CoffeeHero from '../sampleSites/CoffeeShop/CoffeeHero';
-import Menu from '../sampleSites/CoffeeShop/Menu';
-import About from '../sampleSites/CoffeeShop/About';
-import Gallery from '../sampleSites/CoffeeShop/Gallery';
-import Hours from '../sampleSites/CoffeeShop/Hours';
-import Contact from '../sampleSites/CoffeeShop/Contact';
+import Navbar from '../sites/CoffeeShop/Navbar';
+import ThemeToggle from '../sites/CoffeeShop/ThemeToggle';
+import CoffeeHero from '../sites/CoffeeShop/CoffeeHero';
+import Menu from '../sites/CoffeeShop/Menu';
+import About from '../sites/CoffeeShop/About';
+import Gallery from '../sites/CoffeeShop/Gallery';
+import Hours from '../sites/CoffeeShop/Hours';
+import Contact from '../sites/CoffeeShop/Contact';
 
 const GlobalStyle = createGlobalStyle`
   body {
