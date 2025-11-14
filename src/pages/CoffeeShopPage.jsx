@@ -24,7 +24,7 @@ const GlobalStyle = createGlobalStyle`
   h1,h2,h3,h4 { margin: 0; }
 `;
 
-export default function App() {
+export default function CoffeeShopPage() {
   const [theme, setTheme] = useState('light');
 
   const toggleTheme = () => {
@@ -51,19 +51,3 @@ export default function App() {
     </ThemeProvider>
   );
 }
-
-// import CoffeeHero from '../sampleSites/CoffeeShop/CoffeeHero'
-// import Menu from '../sampleSites/CoffeeShop/Menu'
-// import About from '../sampleSites/CoffeeShop/About'
-// import Contact from '../sampleSites/CoffeeShop/Contact'
-
-// export default function CoffeeShopPage(){
-//   return (
-//     <>
-//       <CoffeeHero />
-//       <Menu />
-//       <About />
-//       <Contact />
-//     </>
-//   )
-// }

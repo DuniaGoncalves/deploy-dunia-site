@@ -30,7 +30,7 @@ export default function Portfolio(){
   // simple ref + intersection observer for entrance animations
   const items = [
     {to:'/coffee-shop',title:'Coffee Shop Demo',desc:'Cozy cafe landing with menu',img:'/images/coffee.svg'},
-    {to:'/jewelry-shop',title:'Jewelry Shop Demo',desc:'Elegant product gallery',img:'/images/jewelry.svg'},
+    {to:'/event-rentals',title:'Event Rentals Demo',desc:'Elegant product gallery',img:'/images/event.svg'},
     {to:'/content-creator',title:'Content Creator Demo',desc:'Creator portfolio & services',img:'/images/creator.svg'},
   ]
   const refs = []
