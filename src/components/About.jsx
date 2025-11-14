@@ -14,7 +14,11 @@ export default function About(){
         <Img />
         <Txt>
           <H>About</H>
-          <P>I'm a builder focused on creating performant, accessible websites and delightful UX. I blend design sensibilities with modern frontend engineering to ship fast.</P>
+          <P>
+          Hey, I'm Dunia — designer, developer, and creative mompreneur behind DeployDunia.
+          I help small businesses and personal brands turn their online presence into something they're genuinely proud to show off. With a passion for clean design and functional code, I believe every business deserves a website that not only looks beautiful but actually drives results.
+          I work with startups, creatives, and small business owners to create digital experiences that engage, convert, and inspire
+         </P>
         </Txt>
       </Row>
     </Section>
